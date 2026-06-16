@@ -1,0 +1,683 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Free AI Studio Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ==================== CSS START - 150+ LINES ==================== */
+:root {
+--primary: #667eea;
+--secondary: #764ba2;
+--accent: #ff6b6b;
+--success: #4CAF50;
+--glass: rgba(255,255,255,0.1);
+--text: #ffffff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+body {
+background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+min-height: 100vh;
+color: var(--text);
+padding: 15px;
+background-attachment: fixed;
+}
+
+.container { max-width: 650px; margin: auto; }
+
+.header {
+text-align: center;
+margin-bottom: 25px;
+padding: 20px;
+background: var(--glass);
+backdrop-filter: blur(15px);
+border-radius: 20px;
+border: 1px solid rgba(255,255,255,0.2);
+}
+.header h1 { font-size: 32px; margin-bottom: 5px; }
+.header p { opacity: 0.8; font-size: 14px; }
+
+.tabs {
+display: flex;
+gap: 8px;
+margin-bottom: 20px;
+background: var(--glass);
+padding: 8px;
+border-radius: 15px;
+backdrop-filter: blur(10px);
+}
+.tab {
+flex: 1;
+padding: 14px 5px;
+background: transparent;
+border: none;
+border-radius: 10px;
+color: var(--text);
+cursor: pointer;
+font-weight: 600;
+transition: 0.3s;
+font-size: 14px;
+}
+.tab.active {
+background: var(--accent);
+box-shadow: 0 4px 15px rgba(255,107,107,0.4);
+}
+
+.box {
+background: var(--glass);
+backdrop-filter: blur(15px);
+padding: 25px;
+border-radius: 20px;
+margin-bottom: 20px;
+border: 1px solid rgba(255,255,255,0.15);
+display: none;
+}
+.box.active { display: block; }
+
+.input-group { margin-bottom: 15px; }
+.input-group label {
+display: block;
+margin-bottom: 8px;
+font-weight: 600;
+font-size: 14px;
+opacity: 0.9;
+}
+
+input, textarea, select {
+width: 100%;
+padding: 14px;
+border-radius: 12px;
+border: 1px solid rgba(255,255,255,0.2);
+background: rgba(0,0,0,0.2);
+color: var(--text);
+font-size: 15px;
+transition: 0.3s;
+}
+input:focus, textarea:focus, select:focus {
+outline: none;
+border-color: var(--accent);
+box-shadow: 0 0 0 3px rgba(255,107,107,0.2);
+}
+textarea { min-height: 100px; resize: vertical; }
+
+.btn {
+width: 100%;
+padding: 16px;
+background: var(--accent);
+border: none;
+border-radius: 12px;
+color: white;
+font-weight: 700;
+font-size: 17px;
+margin-top: 12px;
+cursor: pointer;
+transition: 0.3s;
+position: relative;
+overflow: hidden;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255,107,107,0.4); }
+.btn:disabled { background: #555; cursor: not-allowed; transform: none; }
+
+.btn-success { background: var(--success); }
+.btn-success:hover { box-shadow: 0 6px 20px rgba(76,175,80,0.4); }
+
+#output {
+margin-top: 25px;
+text-align: center;
+min-height: 200px;
+}
+#output img, #output video, #output audio {
+width: 100%;
+border-radius: 15px;
+margin-top: 15px;
+box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+}
+
+.download-section {
+margin-top: 15px;
+display: none;
+}
+
+.loader {
+display: none;
+text-align: center;
+margin: 20px 0;
+padding: 20px;
+}
+.loader.active { display: block; }
+.spinner {
+border: 3px solid rgba(255,255,255,0.3);
+border-top: 3px solid var(--accent);
+border-radius: 50%;
+width: 40px;
+height: 40px;
+animation: spin 1s linear infinite;
+margin: 0 auto 10px;
+}
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+.history-section {
+margin-top: 30px;
+background: var(--glass);
+padding: 20px;
+border-radius: 20px;
+backdrop-filter: blur(10px);
+}
+.history-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+gap: 10px;
+margin-top: 15px;
+}
+.history-item {
+border-radius: 10px;
+overflow: hidden;
+cursor: pointer;
+border: 2px solid transparent;
+transition: 0.3s;
+}
+.history-item:hover { border-color: var(--accent); transform: scale(1.05); }
+.history-item img { width: 100%; height: 100px; object-fit: cover; }
+
+.settings-box {
+background: rgba(0,0,0,0.2);
+padding: 15px;
+border-radius: 12px;
+margin-bottom: 15px;
+border: 1px dashed rgba(255,255,255,0.2);
+}
+.settings-box h4 { margin-bottom: 10px; color: #ffd700; }
+
+.api-key-input {
+font-family: monospace;
+font-size: 13px;
+}
+
+.error-box {
+background: rgba(255,0,0,0.2);
+border: 1px solid red;
+padding: 12px;
+border-radius: 10px;
+margin-top: 10px;
+display: none;
+font-size: 14px;
+}
+
+@media (max-width: 480px) {
+.tabs { flex-direction: column; }
+.tab { font-size: 13px; padding: 12px; }
+.header h1 { font-size: 26px; }
+}
+/* ==================== CSS END ==================== */
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- HEADER -->
+<div class="header">
+<h1>🚀 Free AI Studio Pro</h1>
+<p>Photo + Video + Song - Sab Ek Jagah</p>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+<button class="tab active" onclick="switchTab('photo')">📸 AI Photo</button>
+<button class="tab" onclick="switchTab('video')">🎥 AI Video</button>
+<button class="tab" onclick="switchTab('song')">🎵 AI Song</button>
+<button class="tab" onclick="switchTab('settings')">⚙️ Settings</button>
+</div>
+
+<!-- PHOTO GENERATOR -->
+<div id="photo" class="box active">
+<h3>AI Image Generator</h3>
+<div class="input-group">
+<label>Prompt likho - Detail me likho to result acha aayega</label>
+<textarea id="photoPrompt" placeholder="Example: A cyberpunk city at night, neon lights, flying cars, ultra detailed, 8k"></textarea>
+</div>
+<div class="input-group">
+<label>Style Select karo</label>
+<select id="photoStyle">
+<option value="">Realistic Photo</option>
+<option value=", anime style, manga">Anime Style</option>
+<option value=", 3D render, octane render">3D Render</option>
+<option value=", oil painting, masterpiece">Oil Painting</option>
+<option value=", cyberpunk style">Cyberpunk</option>
+<option value=", pixel art, 8-bit">Pixel Art</option>
+</select>
+</div>
+<div class="input-group">
+<label>Image Size</label>
+<select id="photoSize">
+<option value="512x512">512x512 - Fast</option>
+<option value="768x768">768x768 - HD</option>
+<option value="1024x1024">1024x1024 - 4K Quality</option>
+</select>
+</div>
+<button class="btn" onclick="generatePhoto()">✨ Generate Photo</button>
+<div class="loader" id="photoLoader">
+<div class="spinner"></div>
+<p>AI soch raha hai... 15-30 sec lagenge</p>
+</div>
+<div class="error-box" id="photoError"></div>
+</div>
+
+<!-- VIDEO GENERATOR -->
+<div id="video" class="box">
+<h3>AI Video Generator</h3>
+<div class="settings-box">
+<h4>⚠️ API Key Required</h4>
+<p style="font-size: 13px; opacity: 0.8;">Video ke liye Pika Labs ya Runway ML ki API key Settings tab me dalni padegi. Free me 5-10 videos milti hain.</p>
+</div>
+<div class="input-group">
+<label>Video Prompt</label>
+<textarea id="videoPrompt" placeholder="Example: A cat dancing in park, smooth motion, cinematic"></textarea>
+</div>
+<div class="input-group">
+<label>Duration</label>
+<select id="videoDuration">
+<option value="3">3 Seconds</option>
+<option value="4">4 Seconds</option>
+<option value="5">5 Seconds - Slow</option>
+</select>
+</div>
+<div class="input-group">
+<label>Aspect Ratio</label>
+<select id="videoRatio">
+<option value="16:9">16:9 - YouTube</option>
+<option value="9:16">9:16 - TikTok/Reels</option>
+<option value="1:1">1:1 - Instagram</option>
+</select>
+</div>
+<button class="btn" onclick="generateVideo()">🎬 Generate Video</button>
+<div class="loader" id="videoLoader">
+<div class="spinner"></div>
+<p>Video render ho rahi hai... 1-2 min lagenge</p>
+</div>
+<div class="error-box" id="videoError"></div>
+</div>
+
+<!-- SONG GENERATOR - SUNO AI -->
+<div id="song" class="box">
+<h3>AI Song Generator - Suno AI</h3>
+<div class="settings-box">
+<h4>⚠️ Suno API Key Required</h4>
+<p style="font-size: 13px; opacity: 0.8;">sunoapi.org se free trial key lo. 10 songs free milte hain.</p>
+</div>
+<div class="input-group">
+<label>Song Lyrics / Style Prompt</label>
+<textarea id="songPrompt" placeholder="Example: Happy pop song about friendship, female vocal, upbeat, 120 BPM"></textarea>
+</div>
+<div class="input-group">
+<label>Suno Model Version</label>
+<select id="songModel">
+<option value="chirp-v3-5">Suno v3.5 - Best Quality</option>
+<option value="chirp-v4">Suno v4 - Latest</option>
+</select>
+</div>
+<div class="input-group">
+<label>Make Instrumental?</label>
+<select id="songInstrumental">
+<option value="false">With Vocals</option>
+<option value="true">Instrumental Only</option>
+</select>
+</div>
+<button class="btn" onclick="generateSong()">🎵 Generate Song</button>
+<div class="loader" id="songLoader">
+<div class="spinner"></div>
+<p>Song compose ho raha hai... 2-3 min lagenge</p>
+</div>
+<div class="error-box" id="songError"></div>
+</div>
+
+<!-- SETTINGS -->
+<div id="settings" class="box">
+<h3>⚙️ API Settings</h3>
+<p style="font-size: 13px; margin-bottom: 15px; opacity: 0.8;">API keys yahan save ho jayengi. Ek baar dalo, baar baar nahi mangega.</p>
+
+<div class="input-group">
+<label>Pika Labs API Key - Video ke liye</label>
+<input type="password" id="pikaKey" class="api-key-input" placeholder="pika_xxxxxxxxxxxxx">
+</div>
+
+<div class="input-group">
+<label>Suno AI API Key - Song ke liye</label>
+<input type="password" id="sunoKey" class="api-key-input" placeholder="suno_xxxxxxxxxxxxx">
+</div>
+
+<button class="btn btn-success" onclick="saveSettings()">💾 Save API Keys</button>
+<p style="font-size: 12px; margin-top: 10px; opacity: 0.7;">Keys sirf tumhare browser me save hongi. Server pe nahi jati.</p>
+</div>
+
+<!-- OUTPUT AREA -->
+<div id="output"></div>
+
+<!-- DOWNLOAD BUTTON -->
+<div class="download-section" id="downloadSection">
+<button class="btn btn-success" id="downloadBtn">⬇️ Download File</button>
+</div>
+
+<!-- HISTORY -->
+<div class="history-section" id="historySection" style="display:none">
+<h4>📚 Recent Creations</h4>
+<div class="history-grid" id="historyGrid"></div>
+</div>
+
+</div>
+
+<script>
+/* ==================== JAVASCRIPT START - 200+ LINES ==================== */
+
+// GLOBAL VARIABLES
+let currentFileUrl = '';
+let currentFileType = '';
+let generationHistory = JSON.parse(localStorage.getItem('aiHistory') || '[]');
+
+// TAB SWITCH FUNCTION
+function switchTab(tabName) {
+document.querySelectorAll('.box').forEach(b => b.classList.remove('active'));
+document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+document.getElementById(tabName).classList.add('active');
+event.target.classList.add('active');
+document.getElementById('output').innerHTML = '';
+document.getElementById('downloadSection').style.display = 'none';
+hideAllErrors();
+
+if(tabName === 'settings') {
+loadSettings();
+}
+}
+
+// LOAD SAVED SETTINGS
+function loadSettings() {
+document.getElementById('pikaKey').value = localStorage.getItem('pikaKey') || '';
+document.getElementById('sunoKey').value = localStorage.getItem('sunoKey') || '';
+}
+
+// SAVE SETTINGS
+function saveSettings() {
+localStorage.setItem('pikaKey', document.getElementById('pikaKey').value);
+localStorage.setItem('sunoKey', document.getElementById('sunoKey').value);
+alert('✅ API Keys Save ho gayin!');
+}
+
+// PHOTO GENERATION - FREE API
+async function generatePhoto() {
+let prompt = document.getElementById('photoPrompt').value.trim();
+let style = document.getElementById('photoStyle').value;
+let size = document.getElementById('photoSize').value.split('x');
+
+if(!prompt) {
+showError('photoError', 'Bhai prompt to likho! Khali nahi chalega 😅');
+return;
+}
+
+showLoader('photoLoader');
+hideError('photoError');
+
+try {
+// FREE API: Pollinations.ai - No key needed
+let fullPrompt = prompt + style + ', high quality, detailed';
+let url = `https://image.pollinations.ai/prompt/${encodeURIComponent(fullPrompt)}?width=${size[0]}&height=${size[1]}&nologo=true&seed=${Math.floor(Math.random()*10000)}`;
+
+// Wait for image to load
+await new Promise((resolve, reject) => {
+let img = new Image();
+img.onload = resolve;
+img.onerror = reject;
+img.src = url;
+});
+
+displayResult(url, 'photo', prompt);
+saveToHistory(url, 'photo', prompt);
+hideLoader('photoLoader');
+
+} catch(e) {
+hideLoader('photoLoader');
+showError('photoError', 'Error aa gaya bhai. Internet check karo ya prompt change karo.');
+console.error(e);
+}
+}
+
+// VIDEO GENERATION - PIKA API
+async function generateVideo() {
+let prompt = document.getElementById('videoPrompt').value.trim();
+let duration = document.getElementById('videoDuration').value;
+let ratio = document.getElementById('videoRatio').value;
+let apiKey = localStorage.getItem('pikaKey');
+
+if(!prompt) {
+showError('videoError', 'Video ka prompt likho bhai!');
+return;
+}
+
+if(!apiKey) {
+showError('videoError', '⚠️ Pehle Settings me Pika API key dalo. Video bina key ke nahi banega.');
+return;
+}
+
+showLoader('videoLoader');
+hideError('videoError');
+
+try {
+// PIKA API CALL
+let res = await fetch('https://api.pika.art/v1/generations', {
+method: 'POST',
+headers: {
+'Authorization': `Bearer ${apiKey}`,
+'Content-Type': 'application/json'
+},
+body: JSON.stringify({
+prompt: prompt,
+duration: parseInt(duration),
+aspect_ratio: ratio,
+motion: 2,
+guidance_scale: 12
+})
+});
+
+if(!res.ok) throw new Error('API Error: ' + res.status);
+
+let data = await res.json();
+let videoId = data.id;
+
+// POLLING FOR RESULT
+let videoUrl = await pollVideoResult(videoId, apiKey);
+
+displayResult(videoUrl, 'video', prompt);
+saveToHistory(videoUrl, 'video', prompt);
+hideLoader('videoLoader');
+
+} catch(e) {
+hideLoader('videoLoader');
+showError('videoError', 'Video banane me error. API key check karo ya credits khatam ho gaye.');
+console.error(e);
+}
+}
+
+// POLL VIDEO RESULT
+async function pollVideoResult(videoId, apiKey) {
+for(let i = 0; i < 60; i++) {
+await new Promise(r => setTimeout(r, 3000));
+
+let res = await fetch(`https://api.pika.art/v1/generations/${videoId}`, {
+headers: { 'Authorization': `Bearer ${apiKey}` }
+});
+
+let data = await res.json();
+
+if(data.status === 'completed' && data.output) {
+return data.output.url;
+}
+if(data.status === 'failed') {
+throw new Error('Video generation failed');
+}
+}
+throw new Error('Timeout');
+}
+
+// SONG GENERATION - SUNO API
+async function generateSong() {
+let prompt = document.getElementById('songPrompt').value.trim();
+let model = document.getElementById('songModel').value;
+let instrumental = document.getElementById('songInstrumental').value;
+let apiKey = localStorage.getItem('sunoKey');
+
+if(!prompt) {
+showError('songError', 'Song ka style ya lyrics likho bhai!');
+return;
+}
+
+if(!apiKey) {
+showError('songError', '⚠️ Pehle Settings me Suno API key dalo. sunoapi.org se lo.');
+return;
+}
+
+showLoader('songLoader');
+hideError('songError');
+
+try {
+let res = await fetch('https://api.sunoapi.org/v1/songs/generate', {
+method: 'POST',
+headers: {
+'Authorization': `Bearer ${apiKey}`,
+'Content-Type': 'application/json'
+},
+body: JSON.stringify({
+prompt: prompt,
+model: model,
+instrumental: instrumental === 'true',
+customMode: true
+})
+});
+
+if(!res.ok) throw new Error('API Error: ' + res.status);
+
+let data = await res.json();
+
+if(data.data && data.data[0]) {
+let audioUrl = data.data[0].audio_url;
+displayResult(audioUrl, 'song', prompt);
+saveToHistory(audioUrl, 'song', prompt);
+} else {
+throw new Error('No audio URL returned');
+}
+
+hideLoader('songLoader');
+
+} catch(e) {
+hideLoader('songLoader');
+showError('songError', 'Song banane me error. API key ya credits check karo.');
+console.error(e);
+}
+}
+
+// DISPLAY RESULT
+function displayResult(url, type, prompt) {
+let output = document.getElementById('output');
+currentFileUrl = url;
+currentFileType = type;
+
+let html = `<p style="margin-bottom:10px; opacity:0.8">Prompt: ${prompt}</p>`;
+
+if(type === 'photo') {
+html += `<img src="${url}" alt="AI Generated">`;
+} else if(type === 'video') {
+html += `<video controls src="${url}"></video>`;
+} else if(type === 'song') {
+html += `<audio controls src="${url}"></audio>`;
+}
+
+output.innerHTML = html;
+
+// SHOW DOWNLOAD BUTTON
+document.getElementById('downloadSection').style.display = 'block';
+document.getElementById('downloadBtn').onclick = () => downloadFile(url, type);
+}
+
+// DOWNLOAD FUNCTION
+async function downloadFile(url, type) {
+try {
+let response = await fetch(url);
+let blob = await response.blob();
+let downloadUrl = URL.createObjectURL(blob);
+
+let a = document.createElement('a');
+a.href = downloadUrl;
+a.download = `free-ai-${type}-${Date.now()}.${type === 'photo'? 'jpg' : type === 'video'? 'mp4' : 'mp3'}`;
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+URL.revokeObjectURL(downloadUrl);
+
+} catch(e) {
+// Fallback
+window.open(url, '_blank');
+}
+}
+
+// SAVE TO HISTORY
+function saveToHistory(url, type, prompt) {
+generationHistory.unshift({url, type, prompt, time: Date.now()});
+if(generationHistory.length > 20) generationHistory.pop();
+localStorage.setItem('aiHistory', JSON.stringify(generationHistory));
+displayHistory();
+}
+
+// DISPLAY HISTORY
+function displayHistory() {
+if(generationHistory.length === 0) return;
+
+document.getElementById('historySection').style.display = 'block';
+let grid = document.getElementById('historyGrid');
+grid.innerHTML = '';
+
+generationHistory.forEach(item => {
+if(item.type === 'photo') {
+let div = document.createElement('div');
+div.className = 'history-item';
+div.innerHTML = `<img src="${item.url}" onclick="displayResult('${item.url}', 'photo', '${item.prompt}')">`;
+grid.appendChild(div);
+}
+});
+}
+
+// UTILITY FUNCTIONS
+function showLoader(id) {
+document.getElementById(id).classList.add('active');
+}
+function hideLoader(id) {
+document.getElementById(id).classList.remove('active');
+}
+function showError(id, msg) {
+let el = document.getElementById(id);
+el.textContent = msg;
+el.style.display = 'block';
+}
+function hideError(id) {
+document.getElementById(id).style.display = 'none';
+}
+function hideAllErrors() {
+['photoError', 'videoError', 'songError'].forEach(hideError);
+}
+
+// LOAD HISTORY ON START
+displayHistory();
+
+// KEYBOARD SHORTCUT
+document.addEventListener('keydown', (e) => {
+if(e.ctrlKey && e.key === 'Enter') {
+let activeTab = document.querySelector('.box.active').id;
+if(activeTab === 'photo') generatePhoto();
+if(activeTab === 'video') generateVideo();
+if(activeTab === 'song') generateSong();
+}
+});
+
+/* ==================== JS END ==================== */
+</script>
+</body>
+</html>
